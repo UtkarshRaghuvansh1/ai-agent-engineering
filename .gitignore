@@ -51,3 +51,7 @@ Thumbs.db
 
 # Local scratch files
 *.local
+
+.venv
+venv/
+env/
