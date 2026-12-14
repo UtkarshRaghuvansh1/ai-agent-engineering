@@ -12,9 +12,9 @@ client = OpenAI(
 )
 
 # Nice Heading for Chat Assistant 
-print("="*40)
-print("    My Assitant   ")
-print("="*40)
+print("="*80)
+print("                        My Assitant                ")
+print("="*80)
 
 # Create a Empty list, to add Memory to assitant 
 messages = []
@@ -57,5 +57,22 @@ while True:
         }
     )
 
+    # For Debugging purpose to see the conversation history we can use below methods 
+    """
+    ## One way of doing it 
+    print('\n ---------------------- Conversation History -------------------')
+    
+        for msg in messages:
+            print(msg)
+    
+    print('\n-----------------------------------------------------------------')
 
-
+    ## Below is a optimized way of doing it
+    """
+    
+    print('\n ---------------------- Conversation History -------------------')
+        
+    for msg in messages:
+        print(f"{msg['role'].title()} : {msg['content']}")
+    
+    print('\n-----------------------------------------------------------------')
