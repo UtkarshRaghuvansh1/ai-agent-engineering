@@ -57,9 +57,16 @@ while True:
         }
     )
 
+
+
+
+
+    
+
     # For Debugging purpose to see the conversation history we can use below methods 
     """
     ## One way of doing it 
+
     print('\n ---------------------- Conversation History -------------------')
     
         for msg in messages:
@@ -67,8 +74,8 @@ while True:
     
     print('\n-----------------------------------------------------------------')
 
-    ## Below is a optimized way of doing it
-    """
+    ## Below is a optimized way of doing it, Output be much cleaner 
+   
     
     print('\n ---------------------- Conversation History -------------------')
         
@@ -76,3 +83,5 @@ while True:
         print(f"{msg['role'].title()} : {msg['content']}")
     
     print('\n-----------------------------------------------------------------')
+
+    """
