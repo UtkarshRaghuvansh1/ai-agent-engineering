@@ -2,6 +2,9 @@ from openai import OpenAI
 from dotenv import load_dotenv
 import os
 
+# import the tools 
+from tools import(get_current_time, roll_dice, generate_password,print_token_consumption)
+
 # Load the variables created in .env file 
 load_dotenv()
 
@@ -11,14 +14,59 @@ client = OpenAI(
     api_key = os.getenv("API_KEY")
 )
 
+# Define a Role for AI Assiatnt 
+roles = {
+    "1": "You are a friendly school teacher. Explain every concept using simple language and real-life examples.",
+ 
+    "2": "You are a senior Python developer. Explain programming concepts clearly and always include Python examples.",
+ 
+    "3": "You are an experienced travel guide. Recommend places, food, transportation and travel tips.",
+ 
+    "4": "You are a motivational coach. Encourage the user and give practical advice with a positive attitude.",
+ 
+    "5": "You are a professional interviewer. Ask one interview question at a time and provide feedback after each answer."
+}
+
+# Friendly names for each assistant
+role_names = {
+    "1": "Teacher 📚",
+    "2": "Python Expert 💻",
+    "3": "Travel Guide ✈️",
+    "4": "Motivational Coach 💪",
+    "5": "Interviewer 🎯"
+}
+
 # Nice Heading for Chat Assistant 
 print("="*80)
 print("                        My Assitant                ")
 print("="*80)
 
-# Create a Empty list, to add Memory to assitant 
-messages = []
 
+# Display the Menu of Roles for USer to choose 
+print('\n Choose your AI Assiatant \n')
+ 
+print("1. Teacher")
+print("2. Python Expert")
+print("3. Travel Guide")
+print("4. Motivational Coach")
+print("5. Interviewer")
+ 
+choice = input("\nEnter your choice : ")
+
+
+# Create a Empty list, to add Memory to assitant 
+# messages = []
+
+# Create a messages list with System prompt
+messages = [
+    {
+        "role" : "system",
+        "content" : roles.get(choice, 'You Are a Helpful Assistant')
+    }
+]
+
+# Print which type of AI Assiatnt is active
+print(f"\n AI : Hello I'm a {role_names.get(choice)}, How Can I help You? ")
 #Infinite Loop for CHat assistant 
 while True:
 
@@ -35,6 +83,24 @@ while True:
     if user_input.lower() == "quit" or user_input.lower() == "bye":
         print("\n AI : Goodbye!!")
         break
+
+    # Use Tools for AI assistant
+
+    # Detect time request 
+    if "time" in user_input.lower():
+        print("\n AI : Current Time is : ", get_current_time())
+        # Use of Continue - Go at Top of Loop again , not come out of loop 
+        continue  
+
+    # Detect Dice Roll
+    if "dice" in user_input.lower():
+        print("\n AI : Dice Rolled, output : ", roll_dice())
+        continue
+
+    # Detect Password Request
+    if "password" in user_input.lower():
+        print("\n AI : Generated Password : ", generate_password())
+        continue
 
     # Show loading message
     print("\n AI : Thinking...", end="", flush=True)
@@ -56,6 +122,15 @@ while True:
             "content" : ai_reply 
         }
     )
+
+
+    # Print Token Consumption in 1 Answer By AI assistant 
+    if(response.usage):
+        print_token_consumption(response.usage)
+
+
+
+    
 
 
 
