@@ -1,3 +1,4 @@
+
 # Build 1st AI Assitant 
 - Before building the 1st AI Assitant we shoud know what I assistant is.
 ## What is AI Assistant?
@@ -168,6 +169,91 @@ response = client.chat.completions.create(
 print(response.choices[0].messages.content)
 ```
 #### Congrats!! You have written your 1st AI program 😊
+#### **Limitation:** But So far now our program can answeronly one predefined question. This is not very useful , we are just communicating with AI through our program 
+#### **Solution:** Instead of editing code every time to ask differnet question, we will build an AI Assitant whom you can communicate throught terminal 
+
+```txt 
+===========================================
+            My Assitant
+===========================================
+You : Hello
+AI : Hello, How can i help you?
+You : Write a poem 
+AI : Twinkle Twinkle little start
+You : quit
+
+---- AI assiatnt quits the program ----
+```
+
+#### No Question is How can we Ask question in terminal in Python?
+- Python provides a simeple function called ``` input() ```
+- We will use same idea to build our AI Assitant instead of editing code each time 
+
+### How real conversations works?
+```txt
+You ask Question 
+    |
+    v
+Another person replies
+    |
+    v
+You ask another question 
+    |
+    v
+Again Another person replies
+    |
+    v
+You are happy with asnwer. Conversation stops  
+
+```
+
+- So he keep on responding until you finish all your question 
+- Like a **LOOP**
+
+### Design for AI Assiatnt
+![AI Assistant Design](./images/design_for_AI_assiatant.png)
+
+
+### Build an AI assiatant 
+```python 
+from openai import OpenAI
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+# Create a client 
+client = OpenAI(
+    base_url = os.getenv("BASE_URL"),
+    api_key = os.getenv("API_KEY")
+)
+```
+
+#### Step 2 - Add some print statement to make nice AI Heading in Terminal 
+```python
+print("="*80),
+print("               My Assistant          ")
+print("="*80)
+```
+
+#### Step 3 - Create a Infinite Loop that exist when user types "Quit"
+
+```python
+    while True:
+
+        # Take User Input 
+        user_input = input("\n You : ")
+
+        # If User types quit exit the loop 
+        if user_input.lower() == "quit":
+            print("\n AI : Goodbye!!")
+            break
+        
+        # Use Client to get response
+        # ------ 
+```
+
+
 # Build an Assistant that Remenbers: Conversational Memory -- Making a Context available 
 
 # Prompt Engineering : Teach your AI assitant how to act
