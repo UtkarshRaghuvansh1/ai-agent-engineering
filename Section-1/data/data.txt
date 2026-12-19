@@ -1,0 +1,377 @@
+========================================
+       AI ASSISTANT KNOWLEDGE BASE
+========================================
+
+Document Version: 1.0
+Category: Programming and Artificial Intelligence
+Purpose: Provide reference information for an AI chatbot.
+
+========================================
+SECTION 1: INTRODUCTION TO PYTHON
+========================================
+
+What is Python?
+
+Python is a high-level, interpreted programming language.
+It is widely used for web development, artificial intelligence,
+machine learning, automation, and data analysis.
+
+Python was created by Guido van Rossum and first released in 1991.
+
+Key Features of Python:
+1. Easy to learn and understand.
+2. Supports object-oriented programming.
+3. Has a large collection of libraries.
+4. Works on Windows, Linux, and macOS.
+5. Supports multiple programming paradigms.
+
+Common Python Libraries:
+
+NumPy:
+Used for numerical computations.
+
+Pandas:
+Used for data analysis and manipulation.
+
+Matplotlib:
+Used for creating charts and visualizations.
+
+Requests:
+Used for making HTTP requests.
+
+FastAPI:
+Used for developing APIs and backend applications.
+
+
+========================================
+SECTION 2: PYTHON DATA TYPES
+========================================
+
+Python supports several built-in data types.
+
+Integer:
+Stores whole numbers.
+Example: age = 25
+
+Float:
+Stores decimal numbers.
+Example: price = 99.99
+
+String:
+Stores text.
+Example: name = "Utkarsh"
+
+Boolean:
+Stores True or False values.
+Example: is_active = True
+
+List:
+Stores multiple values in an ordered, mutable collection.
+Example: fruits = ["Apple", "Banana", "Mango"]
+
+Tuple:
+Stores multiple values in an ordered, immutable collection.
+Example: coordinates = (10, 20)
+
+Dictionary:
+Stores data in key-value pairs.
+Example: student = {"name": "Rahul", "age": 21}
+
+Set:
+Stores unique elements.
+Example: numbers = {1, 2, 3, 4}
+
+
+========================================
+SECTION 3: OBJECT-ORIENTED PROGRAMMING
+========================================
+
+Object-Oriented Programming (OOP) is a programming
+approach based on classes and objects.
+
+Four Main Principles of OOP:
+
+1. Encapsulation
+
+Encapsulation combines data and methods inside a class.
+
+Example:
+A BankAccount class stores account balance and
+provides methods to deposit or withdraw money.
+
+2. Abstraction
+
+Abstraction hides implementation details and exposes
+only necessary functionality.
+
+Example:
+A user drives a car using the steering wheel,
+accelerator, and brakes without knowing how
+the engine works internally.
+
+3. Inheritance
+
+Inheritance allows one class to reuse or extend
+the functionality of another class.
+
+Example:
+A Dog class can inherit from an Animal class.
+
+4. Polymorphism
+
+Polymorphism allows the same interface or method
+name to behave differently for different objects.
+
+Example:
+A speak() method may produce different outputs
+for Dog and Cat objects.
+
+
+========================================
+SECTION 4: ARTIFICIAL INTELLIGENCE
+========================================
+
+What is Artificial Intelligence?
+
+Artificial Intelligence (AI) refers to computer
+systems designed to perform tasks that normally
+require human intelligence.
+
+Examples include:
+- Language understanding
+- Image recognition
+- Speech recognition
+- Recommendation systems
+- Problem solving
+
+What is Machine Learning?
+
+Machine Learning is a field of AI where models
+learn patterns from data to make predictions
+or decisions.
+
+Types of Machine Learning:
+
+1. Supervised Learning
+   Models learn from labeled training data.
+
+2. Unsupervised Learning
+   Models identify patterns in unlabeled data.
+
+3. Reinforcement Learning
+   Agents learn through interaction and rewards.
+
+What is Generative AI?
+
+Generative AI refers to models capable of
+generating content such as text, images,
+audio, and computer code.
+
+What is an LLM?
+
+LLM stands for Large Language Model.
+
+LLMs are trained on large amounts of text
+and can generate responses to natural-language prompts.
+
+Common LLM Applications:
+- AI chatbots
+- Code assistants
+- Document summarization
+- Translation
+- Question answering
+
+
+========================================
+SECTION 5: APIs AND BACKEND DEVELOPMENT
+========================================
+
+What is an API?
+
+API stands for Application Programming Interface.
+
+An API allows different software applications
+to communicate with each other.
+
+Example:
+A weather application requests weather data
+from a weather service through an API.
+
+What is REST API?
+
+REST is an architectural style for designing
+network-based applications.
+
+Common HTTP Methods:
+
+GET:
+Retrieve information from a server.
+
+POST:
+Create a new resource or submit data.
+
+PUT:
+Replace an existing resource.
+
+PATCH:
+Partially update an existing resource.
+
+DELETE:
+Remove a resource.
+
+Common HTTP Status Codes:
+
+200 - OK
+201 - Created
+400 - Bad Request
+401 - Unauthorized
+403 - Forbidden
+404 - Not Found
+500 - Internal Server Error
+
+
+========================================
+SECTION 6: DATABASE FUNDAMENTALS
+========================================
+
+What is a Database?
+
+A database is an organized collection of data
+that can be stored, managed, and retrieved.
+
+Types of Databases:
+
+Relational Databases:
+Store information in tables.
+
+Examples:
+- MySQL
+- PostgreSQL
+- SQLite
+
+NoSQL Databases:
+Support data models such as documents,
+key-value pairs, graphs, and wide columns.
+
+Examples:
+- MongoDB
+- Redis
+- Neo4j
+
+What is SQL?
+
+SQL stands for Structured Query Language.
+
+It is commonly used to manage and query
+relational databases.
+
+Example SQL Query:
+
+SELECT * FROM employees;
+
+This query retrieves all rows and columns
+from the employees table.
+
+
+========================================
+SECTION 7: SOFTWARE DEVELOPMENT
+========================================
+
+What is Git?
+
+Git is a distributed version control system
+used to track changes in source code.
+
+Common Git Commands:
+
+git init
+Initialize a Git repository.
+
+git clone
+Copy an existing repository.
+
+git add
+Stage changes for the next commit.
+
+git commit
+Save staged changes in repository history.
+
+git push
+Upload local commits to a remote repository.
+
+git pull
+Fetch and integrate changes from a remote branch.
+
+What is CI/CD?
+
+CI stands for Continuous Integration.
+CD stands for Continuous Delivery or
+Continuous Deployment.
+
+CI/CD helps automate building, testing,
+and delivering software.
+
+
+========================================
+SECTION 8: FREQUENTLY ASKED QUESTIONS
+========================================
+
+Q1: Is Python good for beginners?
+
+Answer:
+Yes. Python has readable syntax and is commonly
+recommended for beginners learning programming.
+
+Q2: Can Python be used for backend development?
+
+Answer:
+Yes. Frameworks such as Django, Flask,
+and FastAPI support backend development.
+
+Q3: What is the difference between AI and ML?
+
+Answer:
+AI is the broader field of creating intelligent
+computer systems.
+
+Machine Learning is a subset of AI that focuses
+on learning patterns from data.
+
+Q4: What is the difference between a list and tuple?
+
+Answer:
+A list is mutable, meaning its elements can be changed.
+
+A tuple is immutable, meaning its elements cannot
+be reassigned after creation.
+
+Q5: What is the difference between SQL and NoSQL?
+
+Answer:
+SQL databases commonly use relational tables.
+
+NoSQL databases support alternative data models
+such as documents, key-value pairs, and graphs.
+
+Q6: What is the purpose of an API key?
+
+Answer:
+An API key is a credential used to identify
+an application or client accessing an API.
+
+Q7: What is a Python virtual environment?
+
+Answer:
+A virtual environment isolates Python packages
+for a specific project.
+
+Q8: What is debugging?
+
+Answer:
+Debugging is the process of identifying,
+investigating, and fixing software defects.
+
+
+========================================
+END OF KNOWLEDGE BASE
+========================================
