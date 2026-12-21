@@ -140,7 +140,25 @@ while True:
                     Document: 
                     {file_content}
                     Provide a clear and concise summary. """
-        # Update messages with summary request
+
+# -------------------- Question And Answering AI Assitant ------------------------------------------- 
+        
+    if text.startswith('ask'):
+        parts = user_input.split(maxsplit=2)
+        filename = parts[1]
+        question = parts[2]
+
+        file_content = read_text_file("data/" + filename)
+        prompt = f"""You are given a documentation
+            - Answer the User question with only the information present in the documentation 
+            - If answer is not available, say : 'I could not find that information in document'
+
+            Document : {file_content}
+            question : {question}
+        """
+
+
+        # Update messages with summary request 
         messages[-1]["content"] = prompt  # Replace last user message with detailed prompt
 # --------------------------------- END ---------------------------------------------------------------
 

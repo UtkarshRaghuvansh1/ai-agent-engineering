@@ -1,0 +1,1144 @@
+============================================================
+NEXORA TECHNOLOGIES - INTERNAL KNOWLEDGE BASE
+============================================================
+
+DOCUMENT ID: NX-KB-2026-001
+VERSION: 2.4
+LAST UPDATED: 15 December 2026
+CLASSIFICATION: TEST DATA
+COMPANY: Nexora Technologies
+HEADQUARTERS: Bengaluru, India
+
+NOTE:
+All information in this document is fictional.
+This dataset is intended for AI assistant testing.
+
+============================================================
+SECTION 1: COMPANY OVERVIEW
+============================================================
+
+Nexora Technologies is a fictional software engineering
+company established in 2018.
+
+The company specializes in cloud computing, artificial
+intelligence, healthcare software, and enterprise automation.
+
+The organization has 850 employees across four locations.
+
+Office Locations:
+1. Bengaluru, India - Headquarters
+2. Hyderabad, India - Engineering Center
+3. Pune, India - Research Center
+4. London, United Kingdom - Customer Operations
+
+Company Mission:
+To simplify complex business problems through intelligent,
+secure, and scalable software solutions.
+
+Company Vision:
+To become a globally recognized provider of enterprise
+AI and cloud-native technologies.
+
+Core Values:
+- Innovation
+- Transparency
+- Customer Satisfaction
+- Engineering Excellence
+- Continuous Learning
+- Security and Privacy
+
+Working Hours:
+Monday to Friday, 9:00 AM to 6:00 PM IST.
+
+Employees may use flexible working hours with manager approval.
+
+============================================================
+SECTION 2: LEADERSHIP TEAM
+============================================================
+
+CEO:
+Name: Arjun Mehta
+Experience: 22 years
+Responsibilities:
+Corporate strategy, business expansion, partnerships,
+and overall organizational performance.
+
+CTO:
+Name: Priya Sharma
+Experience: 18 years
+Responsibilities:
+Technology strategy, engineering architecture,
+platform reliability, and technical innovation.
+
+VP OF ENGINEERING:
+Name: Rahul Verma
+Experience: 15 years
+Responsibilities:
+Engineering delivery, technical hiring,
+software quality, and development processes.
+
+HEAD OF ARTIFICIAL INTELLIGENCE:
+Name: Neha Kapoor
+Experience: 12 years
+Responsibilities:
+Machine learning research, AI products,
+model evaluation, and AI governance.
+
+HEAD OF HUMAN RESOURCES:
+Name: Ananya Rao
+Experience: 14 years
+Responsibilities:
+Employee engagement, recruitment,
+performance processes, and HR policies.
+
+HEAD OF SECURITY:
+Name: Vikram Sethi
+Experience: 16 years
+Responsibilities:
+Application security, infrastructure protection,
+security audits, and incident response.
+
+============================================================
+SECTION 3: ENGINEERING DEPARTMENTS
+============================================================
+
+The engineering organization consists of six departments.
+
+1. Frontend Engineering
+2. Backend Engineering
+3. Artificial Intelligence
+4. Cloud Infrastructure
+5. Quality Engineering
+6. DevOps and Platform Engineering
+
+FRONTEND ENGINEERING
+
+Department Head: Karan Malhotra
+Team Size: 95
+
+Primary Technologies:
+- TypeScript
+- JavaScript
+- React
+- Angular
+- HTML
+- CSS
+- Redux
+- Vite
+
+Responsibilities:
+Building web applications, implementing design systems,
+improving accessibility, and optimizing user experience.
+
+BACKEND ENGINEERING
+
+Department Head: Rohan Gupta
+Team Size: 120
+
+Primary Technologies:
+- Node.js
+- Express.js
+- Python
+- FastAPI
+- Java
+- Spring Boot
+- MongoDB
+- PostgreSQL
+- Redis
+
+Responsibilities:
+Developing APIs, implementing business logic,
+managing databases, and maintaining backend services.
+
+ARTIFICIAL INTELLIGENCE
+
+Department Head: Neha Kapoor
+Team Size: 65
+
+Primary Technologies:
+- Python
+- PyTorch
+- TensorFlow
+- LangChain
+- LangGraph
+- Ollama
+- OpenAI-compatible APIs
+- Vector Databases
+
+Responsibilities:
+Developing intelligent agents, document processing,
+machine learning pipelines, and AI-powered applications.
+
+CLOUD INFRASTRUCTURE
+
+Department Head: Sameer Joshi
+Team Size: 80
+
+Primary Technologies:
+- Microsoft Azure
+- AWS
+- Kubernetes
+- Docker
+- Terraform
+- Prometheus
+- Grafana
+
+Responsibilities:
+Cloud deployment, infrastructure scaling,
+monitoring, disaster recovery, and availability.
+
+QUALITY ENGINEERING
+
+Department Head: Sneha Iyer
+Team Size: 110
+
+Primary Technologies:
+- Playwright
+- Cypress
+- Selenium
+- Mocha
+- Chai
+- Jest
+- Postman
+
+Responsibilities:
+Automated testing, regression testing,
+integration testing, and quality assurance.
+
+DEVOPS AND PLATFORM ENGINEERING
+
+Department Head: Aditya Nair
+Team Size: 70
+
+Primary Technologies:
+- GitLab CI
+- GitHub Actions
+- Jenkins
+- Docker
+- Kubernetes
+- Helm
+- Argo CD
+
+Responsibilities:
+CI/CD automation, build systems, deployment pipelines,
+developer tooling, and release management.
+
+============================================================
+SECTION 4: PROJECT ATLAS
+============================================================
+
+Project Name: Atlas
+Project ID: NX-PRJ-101
+Status: Active
+Start Date: 10 January 2025
+Expected Completion: 30 June 2027
+
+Project Manager: Amit Desai
+Technical Lead: Rohan Gupta
+Frontend Lead: Karan Malhotra
+
+Team Size: 28
+
+Project Description:
+Atlas is an enterprise analytics platform that allows
+organizations to visualize operational information,
+monitor business metrics, and generate reports.
+
+The platform supports multiple organizations
+through a multi-tenant architecture.
+
+TECHNOLOGY STACK:
+
+Frontend:
+React, TypeScript, Redux Toolkit
+
+Backend:
+Node.js, Express.js
+
+Database:
+PostgreSQL
+
+Caching:
+Redis
+
+Infrastructure:
+Microsoft Azure and Kubernetes
+
+Authentication:
+OAuth 2.0 and OpenID Connect
+
+MAIN FEATURES:
+
+1. Interactive dashboards
+2. Custom report generation
+3. Role-based access control
+4. Real-time notifications
+5. Data export
+6. Audit logging
+7. User management
+8. Organization management
+
+CURRENT DEVELOPMENT STATUS:
+
+Dashboard Module: Completed
+Authentication Module: Completed
+Reporting Module: In Progress
+Notification Module: In Progress
+Audit Logging: Completed
+
+KNOWN ISSUES:
+
+ATLAS-201:
+Dashboard loading takes more than five seconds
+when displaying large datasets.
+
+Priority: High
+Assigned To: Karan Malhotra
+Status: In Progress
+
+ATLAS-202:
+CSV export occasionally fails for reports
+containing more than 100,000 records.
+
+Priority: Medium
+Assigned To: Rohan Gupta
+Status: Open
+
+ATLAS-203:
+Session expiration notification is not displayed
+correctly in Safari.
+
+Priority: Low
+Assigned To: Meera Shah
+Status: Resolved
+
+============================================================
+SECTION 5: PROJECT ORION
+============================================================
+
+Project Name: Orion
+Project ID: NX-PRJ-102
+Status: Active
+Start Date: 15 March 2026
+Expected Completion: 15 September 2027
+
+Project Manager: Neha Kapoor
+Technical Lead: Dev Patel
+
+Team Size: 18
+
+PROJECT DESCRIPTION:
+
+Orion is an AI-powered knowledge assistant designed
+to answer questions from internal enterprise documents.
+
+The assistant uses Retrieval-Augmented Generation,
+commonly known as RAG.
+
+The system retrieves relevant document sections
+before generating an answer using a language model.
+
+TECHNOLOGY STACK:
+
+Programming Language:
+Python 3.12
+
+Backend Framework:
+FastAPI
+
+Agent Framework:
+LangGraph
+
+Language Models:
+Mistral and Llama-based models
+
+Local Model Runtime:
+Ollama
+
+Vector Database:
+ChromaDB
+
+Metadata Database:
+PostgreSQL
+
+Document Processing:
+PyMuPDF and Python document parsers
+
+SUPPORTED FILE FORMATS:
+
+- TXT
+- PDF
+- DOCX
+- Markdown
+- CSV
+
+MAIN FEATURES:
+
+1. Document ingestion
+2. Text extraction
+3. Document chunking
+4. Embedding generation
+5. Semantic search
+6. Context retrieval
+7. Question answering
+8. Source attribution
+9. Conversation history
+10. User feedback collection
+
+DOCUMENT PROCESSING WORKFLOW:
+
+Step 1:
+The user uploads a document.
+
+Step 2:
+The backend validates the file type and size.
+
+Step 3:
+The document parser extracts text.
+
+Step 4:
+The text is divided into smaller chunks.
+
+Step 5:
+An embedding model converts chunks into vectors.
+
+Step 6:
+Vectors are stored in ChromaDB.
+
+Step 7:
+The user submits a question.
+
+Step 8:
+The system converts the question into an embedding.
+
+Step 9:
+The vector database retrieves relevant chunks.
+
+Step 10:
+The retrieved context is provided to the language model.
+
+Step 11:
+The language model generates an answer.
+
+Step 12:
+The system returns the answer with source references.
+
+CURRENT LIMITATIONS:
+
+The assistant cannot answer questions about documents
+that have not been uploaded or indexed.
+
+The assistant may generate incorrect answers when
+retrieved context is incomplete.
+
+The assistant does not have unrestricted internet access.
+
+The assistant must not execute commands without
+appropriate authorization.
+
+============================================================
+SECTION 6: PROJECT HELIOS
+============================================================
+
+Project Name: Helios
+Project ID: NX-PRJ-103
+Status: Maintenance
+Start Date: 5 May 2024
+Production Release: 20 November 2025
+
+Project Manager: Kavita Menon
+Technical Lead: Suresh Rao
+
+Team Size: 14
+
+PROJECT DESCRIPTION:
+
+Helios is a healthcare imaging application designed
+to help medical professionals review diagnostic images.
+
+The system provides tools for image visualization,
+annotations, measurements, and study navigation.
+
+TECHNOLOGY STACK:
+
+Frontend:
+TypeScript and React
+
+Rendering:
+WebGL
+
+Backend:
+Java and Spring Boot
+
+Database:
+PostgreSQL
+
+MAIN FEATURES:
+
+1. Medical image visualization
+2. Image zoom and pan
+3. Window-level adjustment
+4. Measurement tools
+5. Image annotations
+6. Study comparison
+7. Viewport synchronization
+8. Image orientation controls
+
+KNOWN ISSUES:
+
+HELIOS-301:
+Annotations disappear after viewport resizing
+under certain conditions.
+
+Priority: High
+Status: In Progress
+
+HELIOS-302:
+Image loading is slower on low-memory devices.
+
+Priority: Medium
+Status: Open
+
+HELIOS-303:
+Keyboard shortcuts do not work consistently
+when a modal dialog is active.
+
+Priority: Low
+Status: Resolved
+
+IMPORTANT NOTE:
+
+Helios is fictional and must not be used
+for real medical diagnosis or patient care.
+
+============================================================
+SECTION 7: SOFTWARE DEVELOPMENT PROCESS
+============================================================
+
+Nexora Technologies follows an Agile development model.
+
+Most engineering teams use two-week sprints.
+
+SPRINT ACTIVITIES:
+
+1. Sprint Planning
+2. Daily Standup
+3. Backlog Refinement
+4. Development
+5. Code Review
+6. Testing
+7. Sprint Review
+8. Retrospective
+
+SPRINT PLANNING:
+
+Sprint planning takes place on the first Monday
+of each sprint.
+
+The team reviews prioritized backlog items
+and estimates implementation effort.
+
+DAILY STANDUP:
+
+Daily standup takes place at 10:00 AM IST.
+
+Each engineer shares:
+- Work completed yesterday
+- Planned work for today
+- Current blockers
+
+CODE REVIEW POLICY:
+
+Every merge request must be reviewed
+by at least one other engineer.
+
+Changes affecting authentication, security,
+or production infrastructure require two reviewers.
+
+Developers must not approve their own merge requests.
+
+All required automated tests must pass before merging.
+
+BRANCH NAMING CONVENTION:
+
+feature/PROJECT-ID-description
+
+bugfix/PROJECT-ID-description
+
+hotfix/PROJECT-ID-description
+
+EXAMPLES:
+
+feature/ATLAS-220-report-filter
+
+bugfix/HELIOS-301-annotation-resize
+
+hotfix/ORION-115-authentication-fix
+
+COMMIT MESSAGE FORMAT:
+
+PROJECT-ID: Short description
+
+Example:
+ATLAS-220: Add date range filtering
+
+============================================================
+SECTION 8: TESTING GUIDELINES
+============================================================
+
+The engineering organization uses automated testing
+to reduce regressions and improve reliability.
+
+TESTING LEVELS:
+
+1. Unit Testing
+2. Integration Testing
+3. End-to-End Testing
+4. Performance Testing
+5. Security Testing
+
+UNIT TESTING:
+
+Frontend unit tests commonly use Mocha,
+Chai, Sinon, or Jest depending on the project.
+
+Backend unit tests use framework-specific
+testing libraries.
+
+TARGET COVERAGE:
+
+Statement Coverage: 90%
+Branch Coverage: 85%
+Function Coverage: 90%
+
+These are fictional internal project targets.
+
+TEST NAMING GUIDELINES:
+
+Test descriptions should explain expected behavior.
+
+Example:
+
+describe("User Authentication", () => {
+
+    it("should reject invalid credentials", () => {
+        // Test implementation
+    });
+
+});
+
+TESTING BEST PRACTICES:
+
+- Avoid shared mutable state between tests.
+- Mock external services when appropriate.
+- Test success and failure scenarios.
+- Cover boundary conditions.
+- Keep tests deterministic.
+- Avoid unnecessary time-based dependencies.
+- Verify error handling.
+- Clean up resources after each test.
+
+============================================================
+SECTION 9: AI ASSISTANT ARCHITECTURE
+============================================================
+
+The Orion AI assistant contains six major components.
+
+COMPONENT 1: USER INTERFACE
+
+The interface allows users to submit questions,
+upload documents, and view conversation history.
+
+COMPONENT 2: API SERVER
+
+The API server receives user requests,
+validates inputs, and coordinates processing.
+
+COMPONENT 3: DOCUMENT PROCESSOR
+
+The document processor extracts text from files
+and prepares content for indexing.
+
+COMPONENT 4: VECTOR DATABASE
+
+The vector database stores embeddings
+and supports semantic similarity searches.
+
+COMPONENT 5: LANGUAGE MODEL
+
+The language model generates natural-language
+responses using supplied context.
+
+COMPONENT 6: OBSERVABILITY SYSTEM
+
+The observability system records request duration,
+token consumption, errors, and resource utilization.
+
+MODEL CONFIGURATION:
+
+Default Model: mistral:latest
+
+Configured Context Window: 8192 tokens
+
+Temperature: 0.2
+
+Maximum Generated Tokens: 1024
+
+Retrieval Top-K: 5
+
+Chunk Size: 800 characters
+
+Chunk Overlap: 100 characters
+
+These values are example configurations,
+not universal recommendations.
+
+IMPORTANT MODEL BEHAVIOR:
+
+A context window limits the amount of information
+the model can process during a request.
+
+Input tokens, conversation history, retrieved context,
+and generated output all contribute to token usage.
+
+A large document may exceed the configured context window.
+
+The application should avoid sending the entire document
+when only a small portion is relevant.
+
+============================================================
+SECTION 10: AI PERFORMANCE MONITORING
+============================================================
+
+The AI engineering team monitors the following metrics.
+
+1. Request Latency
+2. Input Token Count
+3. Output Token Count
+4. Total Token Count
+5. CPU Utilization
+6. GPU Utilization
+7. Memory Consumption
+8. Retrieval Duration
+9. Model Loading Duration
+10. Error Rate
+
+REQUEST LATENCY:
+
+Latency measures the total time required
+to process a user request.
+
+TOKEN CONSUMPTION:
+
+Input tokens represent information supplied
+to the language model.
+
+Output tokens represent information generated
+by the language model.
+
+Total tokens are the sum of input and output tokens.
+
+MEMORY CONSUMPTION:
+
+Memory usage can increase when larger models
+or longer context windows are used.
+
+The application monitors process memory
+during model execution.
+
+PERFORMANCE EXAMPLE:
+
+Request ID: REQ-2026-1001
+
+Model: mistral:latest
+
+Input Tokens: 1450
+
+Output Tokens: 320
+
+Total Tokens: 1770
+
+Request Duration: 4.8 seconds
+
+Peak Process Memory: 5.2 GB
+
+Status: Successful
+
+These metrics are synthetic examples.
+
+============================================================
+SECTION 11: SECURITY POLICIES
+============================================================
+
+All employees must follow company security policies.
+
+PASSWORD POLICY:
+
+Minimum Password Length: 14 characters
+
+Passwords must not be shared with other employees.
+
+Passwords must not be committed to source repositories.
+
+Multi-factor authentication is mandatory
+for production systems.
+
+ACCESS CONTROL:
+
+Access is granted according to job responsibilities.
+
+Employees must request additional permissions
+through the internal access management process.
+
+PRODUCTION ACCESS:
+
+Production access requires manager approval
+and security team authorization.
+
+SECURITY INCIDENTS:
+
+Employees must report suspected security incidents
+to the security team immediately.
+
+The fictional security contact is:
+
+security@nexora.example
+
+DATA HANDLING:
+
+Confidential information must not be uploaded
+to unauthorized external services.
+
+Sensitive information must be encrypted
+during transmission and storage.
+
+API keys must be stored in approved secret managers.
+
+============================================================
+SECTION 12: HUMAN RESOURCES POLICIES
+============================================================
+
+STANDARD WORKWEEK:
+
+Monday through Friday.
+
+Standard Daily Hours: 8 hours.
+
+LEAVE POLICY:
+
+Annual Leave: 24 days
+
+Sick Leave: 12 days
+
+Personal Leave: 5 days
+
+These are fictional company-specific benefits.
+
+LEAVE APPROVAL:
+
+Employees submit leave requests through
+the internal HR portal.
+
+The reporting manager reviews and approves requests.
+
+WORK FROM HOME:
+
+Employees may request remote work
+according to their team's operating model.
+
+Extended remote work requires manager approval.
+
+LEARNING AND DEVELOPMENT:
+
+Employees receive an annual learning allowance
+of INR 30,000.
+
+The allowance may be used for approved courses,
+certifications, technical books, and workshops.
+
+============================================================
+SECTION 13: EMPLOYEE DIRECTORY
+============================================================
+
+EMPLOYEE 001
+
+Name: Dev Patel
+Employee ID: NX1001
+Department: Artificial Intelligence
+Role: Senior AI Engineer
+Location: Bengaluru
+Project: Orion
+Manager: Neha Kapoor
+
+Skills:
+Python, LangGraph, FastAPI, Ollama, RAG
+
+EMPLOYEE 002
+
+Name: Meera Shah
+Employee ID: NX1002
+Department: Frontend Engineering
+Role: Software Engineer
+Location: Pune
+Project: Atlas
+Manager: Karan Malhotra
+
+Skills:
+React, TypeScript, CSS, Playwright
+
+EMPLOYEE 003
+
+Name: Suresh Rao
+Employee ID: NX1003
+Department: Backend Engineering
+Role: Principal Engineer
+Location: Hyderabad
+Project: Helios
+Manager: Rohan Gupta
+
+Skills:
+Java, Spring Boot, PostgreSQL, Kubernetes
+
+EMPLOYEE 004
+
+Name: Aisha Khan
+Employee ID: NX1004
+Department: Quality Engineering
+Role: Automation Engineer
+Location: Bengaluru
+Project: Orion
+Manager: Sneha Iyer
+
+Skills:
+Python, Pytest, Selenium, API Testing
+
+EMPLOYEE 005
+
+Name: Nikhil Bansal
+Employee ID: NX1005
+Department: DevOps
+Role: DevOps Engineer
+Location: Hyderabad
+Project: Atlas
+Manager: Aditya Nair
+
+Skills:
+Docker, Kubernetes, GitLab CI, Terraform
+
+============================================================
+SECTION 14: INCIDENT MANAGEMENT
+============================================================
+
+INCIDENT ID: INC-2026-001
+
+Project: Atlas
+
+Date: 12 August 2026
+
+Severity: SEV-2
+
+Description:
+The reporting service became unavailable
+for approximately 45 minutes.
+
+Root Cause:
+A database connection pool was exhausted
+during a period of increased traffic.
+
+Resolution:
+The team adjusted connection pool settings
+and introduced additional monitoring.
+
+Preventive Actions:
+- Add connection pool alerts.
+- Improve load testing.
+- Review database query performance.
+
+Status: Closed
+
+------------------------------------------------------------
+
+INCIDENT ID: INC-2026-002
+
+Project: Orion
+
+Date: 18 September 2026
+
+Severity: SEV-3
+
+Description:
+The AI assistant returned incomplete answers
+for several long documents.
+
+Root Cause:
+Document chunks were not consistently retrieved
+for questions requiring information across sections.
+
+Resolution:
+The team improved retrieval configuration
+and added document-level evaluation tests.
+
+Preventive Actions:
+- Add multi-section question tests.
+- Monitor retrieval quality.
+- Evaluate chunking strategies.
+
+Status: Closed
+
+------------------------------------------------------------
+
+INCIDENT ID: INC-2026-003
+
+Project: Helios
+
+Date: 2 October 2026
+
+Severity: SEV-2
+
+Description:
+Some annotations were not restored correctly
+after switching between imaging studies.
+
+Root Cause:
+Viewport state restoration occurred before
+annotation initialization completed.
+
+Resolution:
+Initialization sequencing was updated.
+
+Preventive Actions:
+- Add lifecycle integration tests.
+- Validate asynchronous initialization.
+- Improve diagnostic logging.
+
+Status: Closed
+
+============================================================
+SECTION 15: ENGINEERING ROADMAP
+============================================================
+
+Q1 2027:
+
+Atlas:
+Improve dashboard performance.
+
+Orion:
+Introduce document citation improvements.
+
+Helios:
+Improve viewport state management.
+
+Q2 2027:
+
+Atlas:
+Release advanced reporting features.
+
+Orion:
+Add configurable model selection.
+
+Helios:
+Improve image rendering performance.
+
+Q3 2027:
+
+Atlas:
+Expand analytics capabilities.
+
+Orion:
+Introduce multi-agent workflows.
+
+Helios:
+Improve annotation synchronization.
+
+ROADMAP DISCLAIMER:
+
+Roadmap items are planned activities
+and may change based on business priorities.
+
+============================================================
+SECTION 16: FREQUENTLY ASKED QUESTIONS
+============================================================
+
+Q1: Who is the CTO of Nexora Technologies?
+
+Answer:
+Priya Sharma is the CTO.
+
+Q2: Which project uses LangGraph?
+
+Answer:
+Project Orion uses LangGraph.
+
+Q3: What is the default AI model?
+
+Answer:
+The example default model is mistral:latest.
+
+Q4: Which database does Atlas use?
+
+Answer:
+Atlas uses PostgreSQL as its primary database.
+
+Q5: Who manages Project Orion?
+
+Answer:
+Neha Kapoor manages Project Orion.
+
+Q6: What is the annual learning allowance?
+
+Answer:
+The fictional annual learning allowance
+is INR 30,000.
+
+Q7: How many employees work at Nexora?
+
+Answer:
+Nexora Technologies has 850 employees.
+
+Q8: What is the configured AI context window?
+
+Answer:
+The example configuration uses 8192 tokens.
+
+Q9: Which project focuses on healthcare imaging?
+
+Answer:
+Project Helios focuses on healthcare imaging.
+
+Q10: What caused incident INC-2026-001?
+
+Answer:
+Database connection pool exhaustion caused
+the Atlas reporting service outage.
+
+Q11: What is the minimum password length?
+
+Answer:
+The fictional security policy requires
+a minimum password length of 14 characters.
+
+Q12: What is Orion's retrieval Top-K value?
+
+Answer:
+The example retrieval configuration uses Top-K 5.
+
+Q13: Which project has issue ATLAS-202?
+
+Answer:
+Project Atlas has issue ATLAS-202,
+which concerns CSV exports exceeding 100,000 records.
+
+Q14: Who is responsible for engineering delivery?
+
+Answer:
+Rahul Verma, VP of Engineering.
+
+Q15: What is the purpose of ChromaDB?
+
+Answer:
+ChromaDB stores vector embeddings
+and supports semantic retrieval.
+
+============================================================
+END OF KNOWLEDGE BASE
+============================================================
