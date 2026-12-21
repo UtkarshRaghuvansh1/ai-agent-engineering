@@ -52,6 +52,7 @@ def print_token_consumption(response_usage):
     print(f"Context Limit  : {CONTEXT_LIMIT}")
     print("-" * 45)
 
+
 # Tool to read File 
 def read_text_file(filename):
     try:
@@ -61,8 +62,13 @@ def read_text_file(filename):
     except FileNotFoundError:
         return "Error : File not found!!"
 
+
+
 # Test these Tools
 
 # print(get_current_time())
 # print(roll_dice())
 # print(generate_password())
+# print(read_text_file(
+#    "data/data.txt"
+# ))

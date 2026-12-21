@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 import os
 
 # import the tools 
-from tools import(get_current_time, roll_dice, generate_password,print_token_consumption)
+from tools import(get_current_time, roll_dice, generate_password,print_token_consumption, read_text_file)
 
 # Load the variables created in .env file 
 load_dotenv()
@@ -14,6 +14,7 @@ client = OpenAI(
     api_key = os.getenv("API_KEY")
 )
 
+# ------------------------------ Create a different System Prompt -------------------------------------------
 # Define a Role for AI Assiatnt 
 roles = {
     "1": "You are a friendly school teacher. Explain every concept using simple language and real-life examples.",
@@ -24,7 +25,9 @@ roles = {
  
     "4": "You are a motivational coach. Encourage the user and give practical advice with a positive attitude.",
  
-    "5": "You are a professional interviewer. Ask one interview question at a time and provide feedback after each answer."
+    "5": "You are a professional interviewer. Ask one interview question at a time and provide feedback after each answer.",
+
+    "6": "You are a helpful Assistant."
 }
 
 # Friendly names for each assistant
@@ -33,7 +36,8 @@ role_names = {
     "2": "Python Expert 💻",
     "3": "Travel Guide ✈️",
     "4": "Motivational Coach 💪",
-    "5": "Interviewer 🎯"
+    "5": "Interviewer 🎯",
+    "6": "Helpful Assistant"
 }
 
 # Nice Heading for Chat Assistant 
@@ -50,6 +54,7 @@ print("2. Python Expert")
 print("3. Travel Guide")
 print("4. Motivational Coach")
 print("5. Interviewer")
+print("6. Helpful Assistant")
  
 choice = input("\nEnter your choice : ")
 
@@ -65,6 +70,8 @@ messages = [
     }
 ]
 
+# ------------------------------------- END -----------------------------------------
+
 # Print which type of AI Assiatnt is active
 print(f"\n AI : Hello I'm a {role_names.get(choice)}, How Can I help You? ")
 #Infinite Loop for CHat assistant 
@@ -73,6 +80,7 @@ while True:
     #Take User Input 
     user_input = input("\n You : ")
 
+# ----------------------- Preserve Conversation History ------------------------------
     # Once user send message add it to list for Memory 
     messages.append(
         {
@@ -80,10 +88,15 @@ while True:
             "content" : user_input
         }
     )
+# ----------------------------- END -----------------------------------------------
+
+# -------------------------------- Quit the Assitant ------------------------------------
     if user_input.lower() == "quit" or user_input.lower() == "bye":
         print("\n AI : Goodbye!!")
         break
+# ----------------------------------------------------------------------------------------
 
+# --------------------------------- Tool Calling ----------------------------------------
     # Use Tools for AI assistant
 
     # Detect time request 
@@ -101,6 +114,35 @@ while True:
     if "password" in user_input.lower():
         print("\n AI : Generated Password : ", generate_password())
         continue
+# ----------------------------------------- END ------------------------------------------------
+
+# ----------------------------- Read Document -------------------------------------------
+    # Read the File and Summarize it
+    # User -> Summarize data.txt
+    text = user_input.lower()
+    if text.startswith("summarize"):
+
+        # Skip the summarize from text and read the file name 
+        filename = text[10:].strip()
+
+        # Validate filename
+        if not filename:
+            print("\n AI : Please provide a file name. Example: Summarize <filename> ")
+
+        #Read the file content 
+        file_content = read_text_file("data/" + filename)
+        # Check if file was read successfully
+        if file_content is None:
+            print("\n AI : Could not read the file or File is Empty!!")
+
+        # Prepare prompt for AI
+        prompt = f""" Summarize the following document
+                    Document: 
+                    {file_content}
+                    Provide a clear and concise summary. """
+        # Update messages with summary request
+        messages[-1]["content"] = prompt  # Replace last user message with detailed prompt
+# --------------------------------- END ---------------------------------------------------------------
 
     # Show loading message
     print("\n AI : Thinking...", end="", flush=True)
@@ -124,20 +166,22 @@ while True:
     )
 
 
+# ---------------------- Print Token Consumption ---------------------
+
     # Print Token Consumption in 1 Answer By AI assistant 
     if(response.usage):
         print_token_consumption(response.usage)
 
-
-
-    
-
-
-
-
+# ---------------------------------- END ------------------------------
 
     
 
+
+
+
+
+    
+# ---------------------------------- Debugging Conversation History ----------------------------------
     # For Debugging purpose to see the conversation history we can use below methods 
     """
     ## One way of doing it 
@@ -160,3 +204,4 @@ while True:
     print('\n-----------------------------------------------------------------')
 
     """
+# ---------------------------------- END --------------------------------------------------------------
