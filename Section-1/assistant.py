@@ -1,4 +1,6 @@
-from openai import OpenAI
+from openai import OpenAI, APIError
+from pathlib import Path
+
 from dotenv import load_dotenv
 import os
 
@@ -72,8 +74,14 @@ print("4. Motivational Coach")
 print("5. Interviewer")
 print("6. Helpful Assistant")
  
-choice = input("\nEnter your choice : ")
 
+# Handling Edge Case 
+choice = input("\nChoose a style (Enter for Helpful Assistant): ").strip() or "6"
+
+# Handling Edge Case 
+if choice not in roles:
+    print("Unknown style. Using Helpful Assistant.")
+    choice = "6"
 
 # Create a Empty list, to add Memory to assitant 
 # messages = []
@@ -90,11 +98,50 @@ messages = [
 
 # Print which type of AI Assiatnt is active
 print(f"\n AI : Hello I'm a {role_names.get(choice)}, How Can I help You? ")
+
+# Resolve the data folder relative to this script, not the working directory.
+DATA_DIR = (Path(__file__).resolve().parent / "data").resolve()
+# If RAG score is below this then nowmal chat 
+MIN_RAG_SCORE = 0.65
+knowledge_index = None  # Build and cache the index on the first search.
+
+# Store function references so tools run only when their command is entered.
+tool_commands = {
+    "time": get_current_time,
+    "roll dice": roll_dice,
+    "generate password": generate_password,
+}
+
+
+# Help commands 
+help_text = (
+    "\nType a message to chat, or use one of these commands:\n"
+    "  ask <filename> <question> => To activate Q&A capabilities of Assistant \n"
+    "  summarize <filename> => To activate summarizing a document capabilities of Assistant\n"
+    "  search <question> => To Activate RAG Capabilties of Assistant\n"
+    "  time | roll dice | generate password\n"
+    "  help | quit | bye"
+)
+print(help_text)
+
 #Infinite Loop for CHat assistant 
 while True:
 
     #Take User Input 
     user_input = input("\n You : ")
+
+    # No user Input continue
+    if not user_input:
+        continue
+
+    # Lowercase the command but preserve the filename and question as typed.
+    parts = user_input.split(maxsplit=1)
+    command = parts[0].lower()
+    arguments = parts[1] if len(parts) == 2 else ""
+
+    # Match local commands against the entire input, not a substring.
+    # For example, "What is the timeline?" won't trigger the time tool.
+    full_command = " ".join(user_input.lower().split())
 
 # ----------------------- Preserve Conversation History ------------------------------
     # Once user send message add it to list for Memory 
@@ -107,44 +154,33 @@ while True:
 # ----------------------------- END -----------------------------------------------
 
 # -------------------------------- Quit the Assitant ------------------------------------
-    if user_input.lower() == "quit" or user_input.lower() == "bye":
-        print("\n AI : Goodbye!!")
+    if full_command in {"quit", "bye"}:
+        print("\nAI: Goodbye!")
         break
-# ----------------------------------------------------------------------------------------
 
-# --------------------------------- Tool Calling ----------------------------------------
-    # Use Tools for AI assistant
-
-    # Detect time request 
-    if "time" in user_input.lower():
-        print("\n AI : Current Time is : ", get_current_time())
-        # Use of Continue - Go at Top of Loop again , not come out of loop 
-        continue  
-
-    # Detect Dice Roll
-    if "dice" in user_input.lower():
-        print("\n AI : Dice Rolled, output : ", roll_dice())
+    if full_command == "help":
+        print(help_text)
         continue
+# ----------------------- Tool Calling --------------------------------------------------
+    if full_command in tool_commands:
+        print(f"\nAI: {tool_commands[full_command]()}")
+        continue  # Local tools don't need a model call or a history entry.
+# --------------------------- END -------------------------------------------------------------
 
-    # Detect Password Request
-    if "password" in user_input.lower():
-        print("\n AI : Generated Password : ", generate_password())
-        continue
-# ----------------------------------------- END ------------------------------------------------
 
 # ----------------------------- Variable to check when to use RAG | Q&A Document ------------------------------ 
-    text = user_input.lower()
-    is_document_command = text.startswith(("summarize ", "ask "))
+    requested_prompt = user_input.lower()
+    is_document_command = requested_prompt.startswith(("summarize ", "ask "))
 
 # -------------------------------------------- END ----------------------------------------------
 
 # ----------------------------- Read Document -------------------------------------------
     # Read the File and Summarize it
     # User -> Summarize data.txt   
-    if text.startswith("summarize"):
+    if requested_prompt.startswith("summarize"):
 
         # Skip the summarize from text and read the file name 
-        filename = text[10:].strip()
+        filename = requested_prompt[10:].strip()
 
         # Validate filename
         if not filename:
@@ -167,7 +203,7 @@ while True:
 
 # -------------------- Question And Answering AI Assitant ------------------------------------------- 
         
-    if text.startswith('ask'):
+    if requested_prompt.startswith('ask'):
         parts = user_input.split(maxsplit=2)
         filename = parts[1]
         question = parts[2]
@@ -187,11 +223,9 @@ while True:
 # --------------------------------- END ---------------------------------------------------------------
 
 # --------------------------------- RAG --------------------------------------------------------------
-    # If RAG score is below this then nowmal chat 
-    MIN_RAG_SCORE = 0.65
 
     # If User send normal greeting then no need to run below code to handle this situation 
-    is_greeting = text.rstrip("!.?") in {"hi", "hello", "hey"}
+    is_greeting = requested_prompt.rstrip("!.?") in {"hi", "hello", "hey"}
 
     # is_document_command - to check whether we need RAG 
     # is_greeting - to check if normal greeting message 
