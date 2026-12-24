@@ -1,0 +1,51 @@
+WEATHER AND CLIMATE
+
+Weather describes short-term atmospheric conditions at a particular location and time.
+
+Climate describes long-term weather patterns observed over many years.
+
+MAIN WEATHER PARAMETERS:
+
+1. Temperature
+2. Humidity
+3. Atmospheric Pressure
+4. Wind Speed
+5. Wind Direction
+6. Precipitation
+7. Cloud Cover
+
+TEMPERATURE:
+Temperature measures how hot or cold the atmosphere is.
+
+Common units:
+Celsius (°C), Fahrenheit (°F), Kelvin (K).
+
+HUMIDITY:
+Relative humidity describes the amount of water vapor in the air compared with the maximum possible at the same temperature.
+
+PRECIPITATION:
+Water falling from clouds as rain, snow, sleet, or hail.
+
+ATMOSPHERIC PRESSURE:
+The force exerted by the atmosphere per unit area.
+
+WIND:
+Air movement caused mainly by differences in atmospheric pressure.
+
+WEATHER FORECASTING:
+Meteorologists use observations, satellites, radar, and numerical weather prediction models.
+
+WEATHER INSTRUMENTS:
+- Thermometer: Measures temperature
+- Barometer: Measures atmospheric pressure
+- Hygrometer: Measures humidity
+- Anemometer: Measures wind speed
+- Rain Gauge: Measures precipitation
+
+CLIMATE CHANGE:
+Long-term changes in climate patterns, including global temperature increases driven primarily by human greenhouse gas emissions.
+
+WEATHER SAFETY:
+During thunderstorms, stay indoors and avoid exposed outdoor locations.
+
+During extreme heat, drink water, reduce strenuous outdoor activity, and seek cooler environments.

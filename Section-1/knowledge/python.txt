@@ -1,0 +1,43 @@
+PYTHON PROGRAMMING
+
+Python is a high-level, interpreted programming language created by Guido van Rossum and first released in 1991.
+
+Python is widely used in web development, automation, artificial intelligence, machine learning, and data analysis.
+
+KEY FEATURES:
+1. Easy-to-read syntax
+2. Dynamically typed
+3. Object-oriented programming support
+4. Large standard library
+5. Cross-platform compatibility
+
+COMMON DATA TYPES:
+- int: Integer numbers
+- float: Decimal numbers
+- str: Text values
+- bool: True or False
+- list: Ordered, mutable collection
+- tuple: Ordered, immutable collection
+- dict: Key-value pairs
+- set: Collection of unique elements
+
+POPULAR FRAMEWORKS:
+- Django: Web development
+- Flask: Lightweight web applications
+- FastAPI: Building APIs
+- Pandas: Data analysis
+- NumPy: Numerical computing
+
+EXAMPLE:
+def greet(name):
+    return f"Hello, {name}!"
+
+print(greet("Utkarsh"))
+
+MEMORY MANAGEMENT:
+Python uses automatic memory management and garbage collection.
+
+LIMITATIONS:
+- Can be slower than compiled languages
+- CPython's traditional GIL limits parallel execution of Python bytecode in threads
+- Can consume significant memory for large applications

@@ -1,0 +1,55 @@
+MYSQL DATABASE
+
+MySQL is an open-source relational database management system (RDBMS).
+
+It stores information in tables consisting of rows and columns.
+
+MySQL uses SQL (Structured Query Language) to manage and retrieve data.
+
+KEY FEATURES:
+1. Relational data storage
+2. Primary and foreign keys
+3. Transactions
+4. Indexing
+5. Replication
+6. User access control
+
+SQL COMMAND CATEGORIES:
+
+DDL (Data Definition Language):
+CREATE, ALTER, DROP, TRUNCATE
+
+DML (Data Manipulation Language):
+INSERT, UPDATE, DELETE
+
+DQL (Data Query Language):
+SELECT
+
+TCL (Transaction Control Language):
+COMMIT, ROLLBACK, SAVEPOINT
+
+EXAMPLE:
+
+CREATE TABLE employees (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    salary DECIMAL(10,2)
+);
+
+INSERT INTO employees VALUES (1, 'Rahul', 50000);
+
+SELECT * FROM employees;
+
+INDEXING:
+Indexes improve query performance by reducing the amount of data scanned, but they require additional storage and maintenance.
+
+JOINS:
+- INNER JOIN: Matching records from both tables
+- LEFT JOIN: All left-table records and matching right-table records
+- RIGHT JOIN: All right-table records and matching left-table records
+
+ACID PROPERTIES:
+Atomicity, Consistency, Isolation, Durability.
+
+COMMON USE CASES:
+Banking systems, e-commerce platforms, inventory management, and enterprise applications.
