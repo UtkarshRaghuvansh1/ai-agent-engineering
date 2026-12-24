@@ -3,7 +3,23 @@ from dotenv import load_dotenv
 import os
 
 # import the tools 
-from tools import(get_current_time, roll_dice, generate_password,print_token_consumption, read_text_file)
+from tools import(get_current_time, roll_dice, generate_password,print_token_consumption, read_text_file, cosine_similarity)
+
+# Import retrive.py functions 
+from retriver import (load_documents, generate_embedding)
+
+
+# ------------------------------------- Load Knowledge Base + Embed all docs ------------
+# Load all the documents first 
+documents = load_documents()
+
+# Generate Embeddings of the documents
+docments_embedding = {}
+
+for filename, content in documents.items():
+    docments_embedding[filename] = generate_embedding(content)
+
+# -------------------------------------------- END --------------------------------------
 
 # Load the variables created in .env file 
 load_dotenv()
@@ -116,10 +132,15 @@ while True:
         continue
 # ----------------------------------------- END ------------------------------------------------
 
+# ----------------------------- Variable to check when to use RAG | Q&A Document ------------------------------ 
+    text = user_input.lower()
+    is_document_command = text.startswith(("summarize ", "ask "))
+
+# -------------------------------------------- END ----------------------------------------------
+
 # ----------------------------- Read Document -------------------------------------------
     # Read the File and Summarize it
-    # User -> Summarize data.txt
-    text = user_input.lower()
+    # User -> Summarize data.txt   
     if text.startswith("summarize"):
 
         # Skip the summarize from text and read the file name 
@@ -136,10 +157,13 @@ while True:
             print("\n AI : Could not read the file or File is Empty!!")
 
         # Prepare prompt for AI
-        prompt = f""" Summarize the following document
+        summarize_file_prompt = f""" Summarize the following document
                     Document: 
                     {file_content}
                     Provide a clear and concise summary. """
+
+        # Update messages with summary request 
+        messages[-1]["content"] = summarize_file_prompt  # Replace last user message with detailed prompt
 
 # -------------------- Question And Answering AI Assitant ------------------------------------------- 
         
@@ -149,7 +173,7 @@ while True:
         question = parts[2]
 
         file_content = read_text_file("data/" + filename)
-        prompt = f"""You are given a documentation
+        ques_ans_prompt = f"""You are given a documentation
             - Answer the User question with only the information present in the documentation 
             - If answer is not available, say : 'I could not find that information in document'
 
@@ -159,10 +183,59 @@ while True:
 
 
         # Update messages with summary request 
-        messages[-1]["content"] = prompt  # Replace last user message with detailed prompt
+        messages[-1]["content"] = ques_ans_prompt  # Replace last user message with detailed prompt
 # --------------------------------- END ---------------------------------------------------------------
 
-    # Show loading message
+# --------------------------------- RAG --------------------------------------------------------------
+    # If RAG score is below this then nowmal chat 
+    MIN_RAG_SCORE = 0.65
+
+    # If User send normal greeting then no need to run below code to handle this situation 
+    is_greeting = text.rstrip("!.?") in {"hi", "hello", "hey"}
+
+    # is_document_command - to check whether we need RAG 
+    # is_greeting - to check if normal greeting message 
+    # documents_embedding - to check if embeeding of Knowledge base is present 
+    if not is_document_command and not is_greeting and docments_embedding:
+
+        # Embedding of user query 
+        user_input_embedding = generate_embedding(user_input)
+
+        # variable to find max similarity score 
+        best_score = -1
+
+        # variable to tell which final doc to select based on score 
+        best_document = None
+
+        for filename, embedding in docments_embedding.items():
+
+            # find similarity score with each doc 1 by 1 
+            similarity_score = cosine_similarity(user_input_embedding, embedding)
+
+            if similarity_score > best_score and similarity_score >=MIN_RAG_SCORE:
+                best_score = similarity_score
+                best_document = filename
+
+        # If Cutoff Score is cleared then Answer using best document 
+        if best_document is not None:
+
+            # Retrive the Document 
+            context = documents[best_document]
+
+            # Builf the Prompt for AI 
+            rag_prompt = f"""
+                        Answer the question using only the following information 
+                        Context : {context}
+                        Question : {user_input}
+                        """
+
+            # Update messages with summary request 
+            messages[-1]["content"] = rag_prompt  # Replace last user message with detailed prompt
+
+
+# ------------------------------------ END -----------------------------------------------------------------
+
+    # Show thinking message
     print("\n AI : Thinking...", end="", flush=True)
 
     #Send a quetsion to AI model 
@@ -187,7 +260,7 @@ while True:
 # ---------------------- Print Token Consumption ---------------------
 
     # Print Token Consumption in 1 Answer By AI assistant 
-    if(response.usage):
+    if(response.usage and user_input.lower() == 'usage'):
         print_token_consumption(response.usage)
 
 # ---------------------------------- END ------------------------------

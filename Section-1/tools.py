@@ -2,6 +2,7 @@ from  datetime import datetime
 import random
 import secrets
 import string
+import numpy as np
 
 # Tool to get Current time of the System
 def get_current_time():
@@ -61,6 +62,26 @@ def read_text_file(filename):
 
     except FileNotFoundError:
         return "Error : File not found!!"
+
+
+# Tool to calculate Cosine Similarity 
+def cosine_similarity(embedding1, embedding2):
+
+    # Convert embeddings into numpy array 
+    vect_1 = np.array(embedding1)
+    vect_2 = np.array(embedding2)
+
+    # Calc the dot product 
+    dot_prod = np.dot(vect_1, vect_2)
+
+    # Calc the Magnitude of Vector 
+    vect_1_mag = np.linalg.norm(vect_1)
+    vect_2_mag = np.linalg.norm(vect_2)
+
+    # Calc the similarit between 2 vectors 
+    similarity = dot_prod /(vect_1_mag * vect_2_mag)
+
+    return similarity
 
 
 
