@@ -121,15 +121,30 @@ pip install openai python-dotenv
 - create a **.env** file 
 - Inside it add following content:
 ```txt
+// This tells our Python program where the Ollama API server is running.
 BASE_URL=http://localhost:11434/v1
+
+// The OpenAI Python client expects an API key.
+// For our local Ollama setup, we can use ollama as a placeholder. The local Ollama server does not require this key for authentication by default.
 API_KEY=ollama
+
+// This specifies which AI model we want to use.
 MODEL=qwen3:4b
 ```
+
+#### Why Use a .env File?
 #### Note : If you want to use cloud models you can easily update the env file woth URL, API Key, Model Name
+#### Never commit real API keys to GitHub. Add .env to your .gitignore file.
 
 ### Write 1st AI program 
 - Create a file **assistant.py**
 - import the required packages 
+#### What Are We Importing?
+    - OpenAI: Client for communicating with the AI model's API.
+    - load_dotenv: Loads environment variables from .env.
+    - os: Allows Python to access environment variables.
+
+
 ```python
 from openai import OpenAI
 from dotenv import load_dotenv
@@ -215,6 +230,9 @@ You are happy with asnwer. Conversation stops
 
 
 ### Build an AI assiatant 
+
+#### Step 1 - Create assistant.py, Import the required libraries, Create an API Client
+
 ```python 
 from openai import OpenAI
 from dotenv import load_dotenv
@@ -228,10 +246,20 @@ client = OpenAI(
     api_key = os.getenv("API_KEY")
 )
 ```
+##### What Is Happening Here?
+
+- We are creating a client that knows how to communicate with Ollama.
+
+- The client uses:
+
+    - base_url to identify the server.
+    - api_key to configure the API client.
+
+- We can now use this client to send requests to our AI model.
 
 #### Step 2 - Add some print statement to make nice AI Heading in Terminal 
 ```python
-print("="*80),
+print("="*80) # To repeat "=" 80 times 
 print("               My Assistant          ")
 print("="*80)
 ```
@@ -248,10 +276,188 @@ print("="*80)
         if user_input.lower() == "quit":
             print("\n AI : Goodbye!!")
             break
-        
-        # Use Client to get response
-        # ------ 
 ```
+#### Step 4 - Use Client to get the response from AI model, inside the Infinite loop 
+```python 
+    # Use client to get the response 
+    response = client.chat.completions.create(
+        model= os.getenv('MODEL')
+        messages=[
+            {
+                "role" : "user",
+                "content" : "What is AI?"
+            }
+        ]
+    )
+```
+##### Understanding the Code
+
+**client.chat.completions.create()**
+- Sends a chat completion request to the model.
+
+**model**
+- Specifies which model should generate the response.
+
+**messages**
+- Contains the messages sent to the model.
+
+- Each message has two important fields:
+
+    - role	: Identifies who sent the message
+    - content :	Contains the actual message
+
+
+#### Step 5 - Display the response (inside Infinite loop only )
+```python 
+print(response.choices[0].messages.content)
+```
+- The response contains a list called choices.
+```txt
+response.choices[0]
+```
+- This selects the first generated choice.
+
+```txt
+.message.content
+```
+- Extracts the generated text.
+
+### Complete Code: Our First AI Assistant that can Interact
+
+File : assistant.py 
+
+```python 
+from openai import OpenAI
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+# Create a client 
+client = OpenAI(
+    base_url = os.getenv("BASE_URL"),
+    api_key = os.getenv("API_KEY")
+)
+
+print("="*80),
+print("              My Assistant          ")
+print("="*80)
+
+
+while True:
+
+    # Take User Input 
+    user_input = input("\n You : ")
+
+    # If User types quit exit the loop 
+    if user_input.lower() == "quit" or user_input.lower() === "bye":
+        print("\n AI : Goodbye!!")
+        break
+
+     # Use client to get the response 
+    response = client.chat.completions.create(
+        model= os.getenv('MODEL')
+        messages=[
+            {
+                "role" : "user",
+                "content" : user_input  # This small change makes our agent dynamic 
+            }
+        ]
+    )
+
+    print(response.choices[0].messages.content)
+```
+
+### How to Run it ?
+- Open the project folder
+- Activate Virtual Environment
+```bash
+.venv\Scripts\activate
+```
+- Verify Ollama Is Running
+```bash
+ollama list
+```
+- Run the program: 
+```txt
+python assistant.py
+```
+
+### Start Chatting...
+
+```txt
+================================================================================
+My AI Assistant
+================================================================================
+
+You : Hello
+
+AI : Hello! How can I help you today?
+
+You : What is Python?
+
+AI : Python is a high-level programming language.
+
+You : What is machine learning?
+
+AI : Machine learning is a branch of artificial intelligence
+     that enables computers to learn patterns from data.
+
+You : bye
+
+AI : Goodbye!!
+
+```
+
+#### 🎉 Congratulations! You have successfully built your first interactive AI Assistant using Python and Ollama!
+
+
+## Limitations of our 1st AI Assistant 
+
+- Although our assistant can answer questions
+- But It Does Not Remember Previous Messages
+
+- Example : 
+```txt
+You : My name is Utkarsh.
+
+AI  : Nice to meet you, Utkarsh!
+
+You : What is my name?
+
+AI  : I don't know your name.
+
+```
+
+### Why Does This Happen?
+```python 
+messages=[
+    {
+        "role": "user",
+        "content": user_input
+    }
+]
+
+```
+
+- Every time we send a request, we provide only the latest user message.
+
+- The model does not receive the previous conversation.
+
+- Solution: Maintain conversation history and send relevant previous messages with each request.
+
+- This is an important next step.
+
+## We will build this in Next Section : **Build_an_Assistant_that_Remenbers.md**
+
+
+
+
+
+
+
+
+
 
 
 # Build an Assistant that Remenbers: Conversational Memory -- Making a Context available 
