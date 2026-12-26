@@ -1,6 +1,8 @@
 from openai import OpenAI
 from dotenv import load_dotenv
 import os
+from planner import choose_tool
+from tools import (get_current_time, roll_dice, generate_password)
 
 
 # Load env Variables 
@@ -28,15 +30,38 @@ while True:
         print('\n AI : Goodbye!!')
         break
 
-    # We will choose tool to execute with help of Planner Agent
+    # Show thinking message
+    print("\n AI : Thinking...", end="", flush=True)
 
+    
+    # We will choose tool to execute with help of Planner Agent
+    tool = choose_tool(user_input)
 
     # Tool Execution
+    if tool == "generate_password":
+        result = generate_password()
 
+    elif tool == "get_current_time":
+        result = get_current_time()
+
+    elif tool == "roll_dice":
+        result = roll_dice()
+
+    else:
+        result = None
 
     # Prepare a prompt for  Assistant Agent
-    prompt = ""
+    prompt = f"""
+            User Asked : {user_input}
+            Tool Execution Result : {result}
 
+            Answer the user naturally.
+            Don't add anything from your side in the answer.
+            If Tool is None then answer it from LLM model
+            """
+
+    
+    
     # Create a Response using client and Prompt 
     response = client.chat.completions.create(
         model= os.getenv("MODEL"),
@@ -47,5 +72,7 @@ while True:
     )
 
     # print the response from Assistant Agent 
-    print('\n AI : ', response.choices[0].message.content)
+    #Display response of chat assitant (overwrites "Thinking...")
+    ai_reply = response.choices[0].message.content   
+    print(f"\r AI : {ai_reply}                    ")
 
